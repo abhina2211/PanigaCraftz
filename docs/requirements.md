@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| Document version | 1.17 |
+| Document version | 1.18 |
 | Status | Draft, to review with Neha |
 | Owner | Abhi (for Neha Koolwal, PanigaCraftz) |
-| Last updated | 27 Nov 2026 |
+| Last updated | 28 Nov 2026 |
 
 This is the single list of what the website must do. Every change to a requirement gets a new version number and a line in the change log at the bottom. Requirement ids never change or get reused; a dropped requirement is marked **Withdrawn** instead of deleted.
 
@@ -93,7 +93,7 @@ Modelled on the Shopify mobile app and the WordPress dashboard: a home screen th
 | REQ-A5 | A save bar appears only when something has changed (Save or Discard). Leaving a screen with unsaved changes asks first. | Built (v1.4) |
 | REQ-A6 | Enquiries list shows customer, reference, how long ago, number of items, estimated total and a status label (New, Confirmed, Done, Cancelled), with filters for each status. | Built (v1.4) |
 | REQ-A7 | An enquiry screen shows the customer with one-tap Email, Call and WhatsApp buttons, every item with its personalisation, hamper contents, packaging and card message, and the next step as a big button (Confirm, then Mark as done; Cancel). Status changes and cancelling ask for confirmation in plain words. | Built (v1.4) |
-| REQ-A8 | The panel can be added to the phone's home screen and opens like an app. The More tab explains how. | Built (v1.4) |
+| REQ-A8 | The panel can be added to the phone's home screen and opens like an app. The More tab explains how. It has proper app icons (192 and 512 px, an Android "maskable" icon, and an iPhone icon on a blush background so the corners don't show black), so Android Chrome offers **Install app** rather than a plain shortcut. | Built (v1.4); icons v1.18: `public/admin/manifest.webmanifest`, `public/images/icons/` |
 | REQ-A9 | Database errors are shown as plain sentences ("Stock can't be below 0"), never as codes. | Built (v1.4) |
 | REQ-A11 | Common product changes happen in the list itself, without opening the product: stock + and − buttons, "In hampers" and "On website" switches, and tapping the price or the personalisation label. Each change saves straight away, shows "✓ Saved", and offers Undo for 6 seconds. Several quick stock taps save once ("8 → 11"). Products whose stock isn't counted can't be switched into hampers from the list. | Built (v1.5) |
 | REQ-A12 | Price and personalisation open a small panel from the bottom of the screen: price box; on/off, the question to ask, quick word-limit picks (5, 15, 30, 50) and + and −. | Built (v1.5) |
@@ -164,6 +164,7 @@ From the security review of 27 Nov 2026. Anyone can send an enquiry, and a hampe
 
 | Version | Date | Change | Asked by |
 |---|---|---|---|
+| 1.18 | 28 Nov 2026 | Admin app icons (REQ-A8): the manifest listed the 300 px logo as 150 px and had no 192 or 512 px icon, so some Android phones only offered a shortcut. | Abhi |
 | 1.17 | 27 Nov 2026 | The "Studio journal" design chosen for the shop (REQ-S9), merged from the trial branch with the hamper sizes, launching-soon page and footer credit carried over. | Abhi |
 | 1.16 | 27 Nov 2026 | Credit line "Website by MetaFinTech Pty Ltd" in the shared footer (REQ-S11). Numbered 1.16 because 1.15 (REQ-S10) is on the open feature/coming-soon branch; feature/alt-design renumbers to 1.17. | Abhi |
 | 1.15 | 27 Nov 2026 | Launching-soon page shown instead of the shop until it is ready (REQ-S10), so the site can go live on Cloudflare while gaps are filled. REQ-S9 is kept for the open feature/alt-design branch, which must renumber its version to 1.17. | Abhi |
