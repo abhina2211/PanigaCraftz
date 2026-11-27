@@ -14,6 +14,7 @@ Requirement ids and versions refer to `docs/requirements.md`.
 
 | Merged | Branch (tip) | Merge commit | Component | What it changed | Req. version |
 |---|---|---|---|---|---|
+| 28 Nov 2026 | `feature/admin-app-icons` (d4dc4df) | 88c2bda | Admin panel | Proper app icons so the admin panel installs cleanly on Android and iPhone (REQ-A8). | 1.18 |
 | 27 Nov 2026 | `feature/alt-design` (e3c7bf4) | 23ff5d0 | Storefront design | "Studio journal" shop design, chosen by Abhi after comparing screenshots: warm paper colours, arched photos, Fraunces/Figtree/Caveat fonts, ordering steps after the hero, new section order. Styles in `src/styles/shop.css`; the admin panel keeps `global.css` (REQ-S9). Merge note: development was merged into the branch first (e3c7bf4), and the hamper size and section styles and the footer credit were added to `shop.css`; the launching-soon page now uses the new fonts and colours. | 1.17 |
 | 27 Nov 2026 | `feature/footer-credit` (b80de69) | 8f8c32e | Footer | Small "Website by MetaFinTech Pty Ltd" credit at the bottom of the shared footer on every shop page (REQ-S11). | 1.16 |
 | 27 Nov 2026 | `feature/coming-soon` (64e874e) | c552c24 | Site, hosting | "Launching soon" page (logo, Instagram link, email link to panigacraftz@gmail.com) shown as the home page when the build variable `PUBLIC_COMING_SOON=true`; product pages redirect to it; admin panel unchanged (REQ-S10). | 1.15 |
