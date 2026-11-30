@@ -380,6 +380,10 @@ const productRow = p => `<li><a class="adm-row${p.active ? '' : ' hidden-product
 
 /* ---------- router ---------- */
 let current = null, dirty = false, lastHash = location.hash;
+/* The Add product form has something typed or a photo picked. Kept apart from `dirty`
+   because the Save/Discard bar belongs to the edit form, not this one. */
+let addInProgress = false;
+const onAddScreen = () => current?.name === 'product' && current.id === 'new';
 let selecting = false, selected = new Set(), shown = [], savedFlash = null;
 /* Redraw the current screen in place (keeps the scroll position). */
 const refresh = () => route(true);
@@ -404,6 +408,12 @@ function route(keepScroll = false) {
   document.querySelectorAll('.adm-tabs a').forEach(a => { if (a.dataset.tab === section) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   lastHash = location.hash;
   setDirty(false);
+  addInProgress = false;
+  if (onAddScreen()) {
+    /* A fresh Add screen starts with no photo; a redraw in place keeps the one already picked. */
+    if (!keepScroll) newPhotoBlob = null;
+    else if (newPhotoBlob) { $('#photoPreview').innerHTML = `<img src="${URL.createObjectURL(newPhotoBlob)}" alt="Photo preview">`; addInProgress = true; }
+  }
   if (!id && !keepScroll) window.scrollTo(0, 0);
   const find = $('#find');
   if (find && q.get('s') && !keepScroll) { find.focus(); find.setSelectionRange(find.value.length, find.value.length); }
@@ -411,10 +421,10 @@ function route(keepScroll = false) {
 function setDirty(v) { dirty = v; $('#saveBar').hidden = !v; }
 window.addEventListener('hashchange', async () => {
   /* Unsaved changes: ask first. "Keep it" puts the address back without leaving the screen. */
-  if (dirty && !(await ask('You have unsaved changes. Leave without saving?', 'Leave'))) { history.replaceState(null, '', lastHash || '#/home'); return; }
+  if ((dirty || addInProgress) && !(await ask('You have unsaved changes. Leave without saving?', 'Leave'))) { history.replaceState(null, '', lastHash || '#/home'); return; }
   route();
 });
-window.addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
+window.addEventListener('beforeunload', e => { if (dirty || addInProgress) e.preventDefault(); });
 $('#back').onclick = () => { location.hash = current.view.back; };
 const setQuery = (k, v) => { const q = new URLSearchParams(current.q); if (v && v !== 'all') q.set(k, v); else q.delete(k); history.replaceState(null, '', `#/${current.section}${q.toString() ? '?' + q : ''}`); route(); };
 
@@ -648,8 +658,13 @@ async function showPhotoPreview(input) {
   const file = input.files[0]; if (!file) return;
   try { newPhotoBlob = await shrinkPhoto(file); } catch (e) { toast('That photo couldn\'t be read. Try another.'); return; }
   $('#photoPreview').innerHTML = `<img src="${URL.createObjectURL(newPhotoBlob)}" alt="Photo preview">`;
+  addInProgress = true;
 }
-document.addEventListener('input', e => { if (e.target.name === 'pers' && e.target.closest('#newForm')) $('#newPersBox').hidden = !e.target.checked; });
+document.addEventListener('input', e => {
+  if (!e.target.closest('#newForm')) return;
+  addInProgress = true;
+  if (e.target.name === 'pers') $('#newPersBox').hidden = !e.target.checked;
+});
 document.addEventListener('submit', async e => {
   if (e.target.id !== 'newForm') return;
   e.preventDefault();
@@ -689,7 +704,7 @@ document.addEventListener('submit', async e => {
     const { data, error } = await sb.from('products').insert(row).select();
     if (error || !data?.length) throw new Error(error ? friendly(error.message) : 'Not saved: this account can\'t add products.');
     products = [...products, data[0]];
-    newPhotoBlob = null;
+    newPhotoBlob = null; addInProgress = false;
     location.hash = `#/products/${encodeURIComponent(id)}`;
     toast(`Added ${name}. It shows in the shop now; its own page appears after the next site update.`);
   } catch (x) {
@@ -717,7 +732,8 @@ $('#signInForm').addEventListener('submit', async e => {
   err.hidden = !error; err.textContent = error ? 'That email or password isn\'t right. Try again.' : '';
   if (!error) { f.password.value = ''; enter(); }
 });
-/* Refresh when Neha comes back to the app, so new enquiries show up. */
-document.addEventListener('visibilitychange', async () => { if (!document.hidden && me && !dirty) { await loadAll(); route(); } });
+/* Refresh when Neha comes back to the app, so new enquiries show up. Not on the Add screen:
+   picking a photo leaves the page for the camera or gallery, and a redraw would wipe the form. */
+document.addEventListener('visibilitychange', async () => { if (!document.hidden && me && !dirty && !addInProgress && !onAddScreen()) { await loadAll(); route(); } });
 
 enter();

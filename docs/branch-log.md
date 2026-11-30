@@ -8,7 +8,7 @@ Requirement ids and versions refer to `docs/requirements.md`.
 
 | Started | Branch | Component | What it changes | Req. version | Status |
 |---|---|---|---|---|---|
-| | (none open) | | | | |
+| 1 Dec 2026 | `feature/add-photo-reset` | Admin panel | Bug fix: on a phone, the Add product photo and form went blank after taking or choosing a photo, because coming back from the camera or gallery redrew the screen. The Add screen is no longer redrawn on return, leaving it with something filled in asks first, and a photo picked for one product no longer carries over to the next. | (no change) | Open |
 
 ## Merged into development
 
