@@ -687,7 +687,9 @@ document.addEventListener('submit', async e => {
     if (newPhotoBlob) {
       const path = `${slug}-${Date.now().toString(36)}.jpg`;
       const up = await sb.storage.from('product-photos').upload(path, newPhotoBlob, { contentType: 'image/jpeg' });
-      if (up.error) throw new Error(/bucket|not found/i.test(up.error.message) ? 'Photos aren\'t set up yet (supabase/photos.sql). Add it without a photo for now.' : up.error.message);
+      if (up.error) throw new Error(/bucket|not found/i.test(up.error.message) ? 'Photos aren\'t set up yet (supabase/photos.sql). Add it without a photo for now.'
+        : /row-level security/i.test(up.error.message) ? 'The photo couldn\'t be saved: photo permissions aren\'t set up in Supabase yet (run supabase/photos.sql). You can add the product without a photo for now.'
+        : up.error.message);
       img = sb.storage.from('product-photos').getPublicUrl(path).data.publicUrl;
     }
     const row = {

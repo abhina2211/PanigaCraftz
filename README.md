@@ -51,6 +51,8 @@ Run `supabase/security.sql` once in the SQL editor, after `hampers.sql` and `pho
 
 If you ran `photos.sql` before 27 Nov 2026, run it again: it now limits the photo folder to JPEG, PNG and WebP up to 5 MB.
 
+If you ran `photos.sql` before 1 Dec 2026, run it again: it now lets admins read back the photos they upload. Without that, adding a product with a photo fails with "new row violates row-level security policy".
+
 ## Admin access
 
 Neha's admin page is `/admin/` (for example http://localhost:4321/admin/).
