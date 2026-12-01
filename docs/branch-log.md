@@ -8,12 +8,13 @@ Requirement ids and versions refer to `docs/requirements.md`.
 
 | Started | Branch | Component | What it changes | Req. version | Status |
 |---|---|---|---|---|---|
-| 1 Dec 2026 | `feature/add-photo-reset` | Admin panel | Bug fix: on a phone, the Add product photo and form went blank after taking or choosing a photo, because coming back from the camera or gallery redrew the screen. The Add screen is no longer redrawn on return, leaving it with something filled in asks first, and a photo picked for one product no longer carries over to the next. | (no change) | Open |
+| | (none open) | | | | |
 
 ## Merged into development
 
 | Merged | Branch (tip) | Merge commit | Component | What it changed | Req. version |
 |---|---|---|---|---|---|
+| 1 Dec 2026 | `feature/add-photo-reset` (1f3cc99) | bffb612 | Admin panel | Bug fix: the Add product photo and form no longer go blank after returning from the camera or gallery on a phone. | (no change) |
 | 28 Nov 2026 | `feature/admin-app-icons` (d4dc4df) | 88c2bda | Admin panel | Proper app icons so the admin panel installs cleanly on Android and iPhone (REQ-A8). | 1.18 |
 | 27 Nov 2026 | `feature/alt-design` (e3c7bf4) | 23ff5d0 | Storefront design | "Studio journal" shop design, chosen by Abhi after comparing screenshots: warm paper colours, arched photos, Fraunces/Figtree/Caveat fonts, ordering steps after the hero, new section order. Styles in `src/styles/shop.css`; the admin panel keeps `global.css` (REQ-S9). Merge note: development was merged into the branch first (e3c7bf4), and the hamper size and section styles and the footer credit were added to `shop.css`; the launching-soon page now uses the new fonts and colours. | 1.17 |
 | 27 Nov 2026 | `feature/footer-credit` (b80de69) | 8f8c32e | Footer | Small "Website by MetaFinTech Pty Ltd" credit at the bottom of the shared footer on every shop page (REQ-S11). | 1.16 |
