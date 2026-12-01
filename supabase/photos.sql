@@ -12,6 +12,12 @@ on conflict (id) do update
 drop policy if exists "admins upload product photos" on storage.objects;
 create policy "admins upload product photos" on storage.objects for insert to authenticated
   with check (bucket_id = 'product-photos' and public.is_admin());
+-- Storage reads the new file's row back after an upload, so admins also need to read it,
+-- or the upload fails with "new row violates row-level security policy". Visitors still
+-- get photos through the public link, so nothing is opened to anyone else.
+drop policy if exists "admins read product photos" on storage.objects;
+create policy "admins read product photos" on storage.objects for select to authenticated
+  using (bucket_id = 'product-photos' and public.is_admin());
 drop policy if exists "admins replace product photos" on storage.objects;
 create policy "admins replace product photos" on storage.objects for update to authenticated
   using (bucket_id = 'product-photos' and public.is_admin());
