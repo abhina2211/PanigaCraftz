@@ -8,12 +8,13 @@ Requirement ids and versions refer to `docs/requirements.md`.
 
 | Started | Branch | Component | What it changes | Req. version | Status |
 |---|---|---|---|---|---|
-| 1 Dec 2026 | `feature/photo-upload-rls` | Admin panel, database | Bug fix: adding a product with a photo failed with "new row violates row-level security policy". `supabase/photos.sql` now lets admins read the photos folder (the upload reads the new file back), and the admin shows a plain message if the photo permissions are missing. Run `photos.sql` again. | (no change) | Open |
+| | (none open) | | | | |
 
 ## Merged into development
 
 | Merged | Branch (tip) | Merge commit | Component | What it changed | Req. version |
 |---|---|---|---|---|---|
+| 1 Dec 2026 | `feature/photo-upload-rls` (a3810f6) | 266da52 (PR #3) | Admin panel, database | Bug fix: adding a product with a photo failed with "new row violates row-level security policy". `supabase/photos.sql` now lets admins read the photos folder (the upload reads the new file back), and the admin shows a plain message if the photo permissions are missing. Run `photos.sql` again in the Supabase SQL editor. | (no change) |
 | 1 Dec 2026 | `feature/add-photo-reset` (1f3cc99) | bffb612 | Admin panel | Bug fix: the Add product photo and form no longer go blank after returning from the camera or gallery on a phone. | (no change) |
 | 28 Nov 2026 | `feature/admin-app-icons` (d4dc4df) | 88c2bda | Admin panel | Proper app icons so the admin panel installs cleanly on Android and iPhone (REQ-A8). | 1.18 |
 | 27 Nov 2026 | `feature/alt-design` (e3c7bf4) | 23ff5d0 | Storefront design | "Studio journal" shop design, chosen by Abhi after comparing screenshots: warm paper colours, arched photos, Fraunces/Figtree/Caveat fonts, ordering steps after the hero, new section order. Styles in `src/styles/shop.css`; the admin panel keeps `global.css` (REQ-S9). Merge note: development was merged into the branch first (e3c7bf4), and the hamper size and section styles and the footer credit were added to `shop.css`; the launching-soon page now uses the new fonts and colours. | 1.17 |
