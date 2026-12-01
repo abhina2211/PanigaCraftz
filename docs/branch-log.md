@@ -8,7 +8,7 @@ Requirement ids and versions refer to `docs/requirements.md`.
 
 | Started | Branch | Component | What it changes | Req. version | Status |
 |---|---|---|---|---|---|
-| | (none open) | | | | |
+| 1 Dec 2026 | `feature/photo-upload-rls` | Admin panel, database | Bug fix: adding a product with a photo failed with "new row violates row-level security policy". `supabase/photos.sql` now lets admins read the photos folder (the upload reads the new file back), and the admin shows a plain message if the photo permissions are missing. Run `photos.sql` again. | (no change) | Open |
 
 ## Merged into development
 
